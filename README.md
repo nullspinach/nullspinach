@@ -1,14 +1,14 @@
-<a href="https://github.com/nullspinach/nullspinach/blob/main/README.md?plain=1"><img src="./assets/imprint.svg" width="100%" alt="nullspinach — offensive security researcher, penetration tester and AI red teamer. eJPT v2. A leaf with fingerprint ridges. 56 49 45 57 20 53 4F 55 52 43 45"></a>
+<a href="https://github.com/nullspinach/nullspinach/blob/main/README.md?plain=1"><img src="./assets/buddy-imprint.svg" width="100%" alt="nullspinach — offensive security researcher, penetration tester and AI red teamer. eJPT v2. Buddy sits beside a fingerprint shaped like a leaf. 56 49 45 57 20 53 4F 55 52 43 45"></a>
 
 <p align="center">
   <a href="https://linkedin.com/in/nullspinach"><b>LinkedIn</b></a> &nbsp; / &nbsp;
   <a href="mailto:sohan.muhammed.cy@gmail.com"><b>Email</b></a> &nbsp; / &nbsp;
-  <a href="https://nullspinach.github.io/nullspinach/"><b>CTF lab</b></a> &nbsp; / &nbsp;
-  <a href="https://github.com/nullspinach/Side-A"><b>Firmware</b></a>
+  <a href="https://nullspinach.github.io/nullspinach/"><b>Play Ghost Route</b></a> &nbsp; / &nbsp;
+  <a href="https://github.com/nullspinach/Side-A"><b>Side A firmware</b></a>
 </p>
 
 <!--
-/dev/null  |  00  |  A warm-up before the four doors.
+/dev/null  |  00  |  A warm-up before the maze.
 One byte of the process ID survived the crash. Take the low byte of 0x1337.
 XOR it with each byte of this capture.
 
@@ -21,43 +21,64 @@ SHA-256       463c164cbeae37d7...   (ASCII, no trailing newline)
 
 ## `01 / whoami`
 
-I’m **nullspinach**, an offensive security researcher and penetration tester. I work on web applications, APIs and networks. My current research follows what happens when AI agents pass instructions, data and permissions to one another.
+I’m **nullspinach**, an offensive security researcher and penetration tester. I test web applications, APIs and networks. In AI systems, I’m interested in what happens to a user’s permissions when one agent hands work to another.
 
-I got into security through Linux, networking and CTFs. I still like taking a messy capture in Wireshark or a long Burp history and narrowing it down to the one request that explains what went wrong.
+**[eJPT v2](https://ine.com/security/certifications/ejpt-certification)** · INE Security Junior Penetration Tester
 
-**[eJPT v2](https://ine.com/security/certifications/ejpt-certification)** &nbsp;·&nbsp; INE Security Junior Penetration Tester
+I got started with Linux, networking and CTFs. My favorite part of a test is reducing a long Burp history to two requests that differ by one field. If that field decides who gets access, I want to know exactly where the server made the decision.
 
-I practice on **Hack The Box** and **TryHackMe**, write small tools in Python and Bash, and study cloud security. I’m also interested in Tor and the assumptions people make about anonymity.
+The little guy perched on my name is **Buddy**. He started out on a tiny screen. Now he has a job in both of my public projects.
 
-## `02 / research notes`
+## `02 / built here`
 
-### Whose permission did the agent just use?
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://nullspinach.github.io/nullspinach/"><img src="./assets/ghost-route.gif" width="100%" alt="Buddy walking through the isometric relay yard in Ghost Route"></a>
+<h3><a href="https://nullspinach.github.io/nullspinach/">Ghost Route ↗</a></h3>
+<p>A browser CTF with five mazes and ten original cases. Guide Buddy through the relay yard, reconstruct a packet stream and work out which agent mistook a request for authorization.</p>
+<p>I built a decoding workbench into the game so you can solve every case in one tab. Find all five memory fragments to hear a piece of Side A.</p>
+<a href="https://nullspinach.github.io/nullspinach/">Play</a> · <a href="https://github.com/nullspinach/nullspinach/tree/gh-pages/src">Source</a> · <a href="https://github.com/nullspinach/nullspinach/blob/gh-pages/tests.mjs">Tests</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nullspinach/Side-A"><img src="https://raw.githubusercontent.com/nullspinach/Side-A/main/previews/side-a.gif" width="100%" alt="Side A playing Neon Run with Buddy dancing on the Cardputer-ADV display"></a>
+<h3><a href="https://github.com/nullspinach/Side-A">Side A ↗</a></h3>
+<p>Offline music firmware for the Cardputer-ADV, written in C with ESP-IDF. The constraint I kept running into was that the MP3 decoder and animated cover both needed the same microSD card.</p>
+<p>The player queues audio ahead and lets a picture wait if the queue runs low. A separate copy of the samples drives Buddy’s footwork and the LED.</p>
+<a href="https://github.com/nullspinach/Side-A/releases/tag/v1.6.0">Release</a> · <a href="https://github.com/nullspinach/Side-A/tree/main/firmware/main">Source</a> · <a href="https://github.com/nullspinach/Side-A/blob/main/docs/development.md">Bench tests</a>
+</td>
+</tr>
+</table>
 
-A customer puts a request in a support ticket. One agent summarizes the ticket. A second agent reads that summary and has permission to change account settings. Somewhere between those steps, *“the customer asked for this”* can turn into *“this action was approved.”*
+## `03 / research notebook`
 
-Here’s how I’d test that distinction in a lab.
+### Who authorized the tool call?
+
+A customer writes *“rename my workspace”* in a support ticket. A reader summarizes it. A planner hands that summary to an agent with workspace admin privileges. The question I want to answer is where **a request became an approval**.
 
 ```text
-customer input   ──►   summary   ──►   tool call   ──►   account change
-      │                   │                │                    │
-   author              source           caller              scope
+01   reader     source=user       intent=rename
+02   reviewer   signature=absent
+03   planner    approved=true     from=intent
+04   tool       rename queued
+05   guard      rename blocked
 ```
 
-1. **Trace the input.** Put a harmless marker in the ticket and see which agent passes it on. Does the summary preserve who wrote it?
-2. **Change one variable.** Keep the wording identical and switch between two test accounts with different permissions.
-3. **Check the effect.** Compare the tool arguments, authorization decision and resulting account state. A model saying “done” proves very little.
-4. **Retest the fix.** Replay both cases. The authorized action should still work.
+This fictional example is adapted from a case I wrote for Ghost Route. The guard blocked the rename. There’s still a defect upstream. The planner treated a statement of intent as evidence of permission.
 
-That’s the part of **prompt injection and multi-agent red teaming** I keep coming back to. A sentence can cross three systems while the identity of its author disappears at the first handoff.
+In a lab I’d keep the ticket text fixed, change the caller’s role and inspect the tool arguments, authorization decision and final account state. Then I’d replay the authorized case and the unauthorized one against the fix. That’s the part of prompt injection and multi-agent red teaming that interests me most.
 
-## `03 / field kit`
+## `04 / field kit`
 
-| Area | What I look for | Tools I use |
-| :--- | :--- | :--- |
-| Web & API testing | Which user owns the object, which role can act on it, and what the server checks | Burp Suite, SQLmap, Python |
-| Networks & Active Directory | Exposed services, unexpected paths between hosts and misplaced trust | Nmap, Wireshark, Nessus |
-| AI & LLM security | Indirect prompt injection, API data exposure and permissions across agent handoffs | Python, HTTP traces, controlled test cases |
-| Lab work | How a finding behaves under a different identity or configuration | Linux, Bash, Metasploit, Hashcat, John the Ripper |
+| Focus | What I work with |
+| --- | --- |
+| Web applications and APIs | Burp Suite, SQLmap, HTTP traces, Python |
+| Networks and Active Directory | Nmap, Wireshark, Nessus, Linux sockets |
+| AI security | Indirect prompt injection, data exposure, tool permissions and agent handoffs |
+| Lab practice | Hack The Box, TryHackMe, Metasploit, Hashcat, John the Ripper |
+| Building tools | Python, Bash, C, ESP-IDF, JavaScript, Node.js, Java |
+
+I’m studying cloud security and exploring Tor’s anonymity assumptions. I also build small tools to replay test cases when a manual check turns into a recurring one.
 
 <details>
 <summary><b>How I document a finding</b></summary>
@@ -68,32 +89,9 @@ I use PTES to structure an assessment, the OWASP Top 10 for web risks, MITRE ATT
 
 </details>
 
-## `04 / public work`
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://nullspinach.github.io/nullspinach/"><img src="./assets/lab.svg" alt="Infiltration Lab. Follow a highlighted route through a maze." width="100%"></a>
-<h3><a href="https://nullspinach.github.io/nullspinach/">Infiltration Lab ↗</a></h3>
-<p>A browser CTF I built around a small deception. A valid flag proves you solved the challenge. It tells you nothing about whether you picked the right door.</p>
-<p>Four doors, three lives, one live route. The route changes each round. Touch the character to begin.</p>
-<sub>WEB · CRYPTOGRAPHY · FORENSICS · REVERSING</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/nullspinach/Side-A"><img src="./assets/signal.svg" alt="Side A. Stacked waveforms representing an audio signal." width="100%"></a>
-<h3><a href="https://github.com/nullspinach/Side-A">Side A ↗</a></h3>
-<p>Offline music firmware for the Cardputer-ADV. I wanted a player that worked with my phone at home. The interesting problem was keeping audio steady while the display and decoder shared an SD card.</p>
-<p>A separate analysis path drives the visuals. When bandwidth gets tight, a picture can wait.</p>
-<sub>C · ESP-IDF · ESP32-S3 · AUDIO</sub>
-</td>
-</tr>
-</table>
-
 ## `05 / contact`
 
-If you work on agent security, build CTFs or write firmware, I’d like to hear what you’re testing. For a security finding, email me a short description first. Please leave credentials and private data out of the message.
-
-[sohan.muhammed.cy@gmail.com](mailto:sohan.muhammed.cy@gmail.com) &nbsp;·&nbsp; [linkedin.com/in/nullspinach](https://linkedin.com/in/nullspinach)
+For security research, penetration testing roles or a project you’d like to compare notes on, [email me](mailto:sohan.muhammed.cy@gmail.com) or [find me on LinkedIn](https://linkedin.com/in/nullspinach).
 
 ---
 
