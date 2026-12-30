@@ -56,7 +56,7 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <h3><a href="https://github.com/nullspinach/NullKey">NullKey · 零鍵 ↗</a></h3>
 <p>Offline-first hardware password manager and TOTP 2FA authenticator for the Cardputer-ADV. iPhone USB-C refuses to power the board without tripping an accessory-power limit, so the whole workflow moved to Bluetooth Low Energy: zero-app HID typing everywhere plus an opt-in GATT sync service.</p>
 <p>Vaults stay encrypted at rest (<code>NSK2</code> · PBKDF2-SHA256 + AES-256-GCM) with zero serial logs. Sync requires both an LE SC + MITM passkey bond and a rotating 6-digit Portal PIN, managed from an offline-cached static page.</p>
-<a href="https://nullkey-nullspinach.vercel.app/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Repository</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/README.md#security-model">Security model</a>
+<a href="https://nullkey-nullspinach.vercel.app/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Docs &amp; Source (AGPL-3.0)</a> · <a href="https://github.com/nullspinach/NullKey/releases/tag/v1.0.0">v1.0.0 Release</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/SECURITY.md">Security</a>
 </td>
 </tr>
 </table>
