@@ -5,7 +5,7 @@
   <a href="mailto:sohan.muhammed.cy@gmail.com"><b>Email</b></a> &nbsp; / &nbsp;
   <a href="https://nullspinach.github.io/nullspinach/"><b>Play Ghost Route</b></a> &nbsp; / &nbsp;
   <a href="https://github.com/nullspinach/Side-A"><b>Side A firmware</b></a> &nbsp; / &nbsp;
-  <a href="https://nullspinach.github.io/NullKey/"><b>NullKey portal</b></a>
+  <a href="https://nullkey-nullspinach.vercel.app/"><b>NullKey portal</b></a>
 </p>
 
 <!--
@@ -51,12 +51,12 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<a href="https://nullspinach.github.io/NullKey/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_boot_keyturn.gif" width="49%" alt="NullKey Key-Turn boot animation starring Buddy on the Cardputer-ADV display"></a>
-<a href="https://nullspinach.github.io/NullKey/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_ble_portal_preview.png" width="49%" alt="NullKey Web Bluetooth companion portal in washi paper styling with ensō brush stroke and hanko seal"></a>
+<a href="https://nullkey-nullspinach.vercel.app/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_boot_keyturn.gif" width="49%" alt="NullKey Key-Turn boot animation starring Buddy on the Cardputer-ADV display"></a>
+<a href="https://nullkey-nullspinach.vercel.app/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_ble_portal_preview.png" width="49%" alt="NullKey Web Bluetooth companion portal in washi paper styling with ensō brush stroke and hanko seal"></a>
 <h3><a href="https://github.com/nullspinach/NullKey">NullKey · 零鍵 ↗</a></h3>
 <p>Offline-first hardware password manager and TOTP 2FA authenticator for the Cardputer-ADV. iPhone USB-C refuses to power the board without tripping an accessory-power limit, so the whole workflow moved to Bluetooth Low Energy: zero-app HID typing everywhere plus an opt-in GATT sync service.</p>
 <p>Vaults stay encrypted at rest (<code>NSK2</code> · PBKDF2-SHA256 + AES-256-GCM) with zero serial logs. Sync requires both an LE SC + MITM passkey bond and a rotating 6-digit Portal PIN, managed from an offline-cached static page.</p>
-<a href="https://nullspinach.github.io/NullKey/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Repository</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/README.md#security-model">Security model</a>
+<a href="https://nullkey-nullspinach.vercel.app/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Repository</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/README.md#security-model">Security model</a>
 </td>
 </tr>
 </table>
