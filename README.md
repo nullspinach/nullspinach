@@ -38,6 +38,7 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <td width="50%" valign="top">
 <a href="https://nullspinach.github.io/nullspinach/"><img src="./assets/ghost-route.gif" width="100%" alt="Buddy walking through the isometric relay yard in Ghost Route"></a>
 <h3><a href="https://nullspinach.github.io/nullspinach/">Ghost Route ↗</a></h3>
+<sub>JS · WEB CRYPTO · 5 MAZES · 10 CASES · ZERO BACKEND</sub>
 <p>A browser CTF with five mazes and ten original cases. Guide Buddy through the relay yard, reconstruct a packet stream and work out which agent mistook a request for authorization.</p>
 <p>I built a decoding workbench into the game so you can solve every case in one tab. Find all five memory fragments to hear a piece of Side A.</p>
 <a href="https://nullspinach.github.io/nullspinach/">Play</a> · <a href="https://github.com/nullspinach/nullspinach/tree/gh-pages/src">Source</a> · <a href="https://github.com/nullspinach/nullspinach/blob/gh-pages/tests.mjs">Tests</a>
@@ -45,9 +46,10 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <td width="50%" valign="top">
 <a href="https://github.com/nullspinach/Side-A"><img src="https://raw.githubusercontent.com/nullspinach/Side-A/main/previews/side-a.gif" width="100%" alt="Side A playing Neon Run with Buddy dancing on the Cardputer-ADV display"></a>
 <h3><a href="https://github.com/nullspinach/Side-A">Side A ↗</a></h3>
+<sub>ESP32-S3 · C · MIT · 400 MOVES · 100 PALETTES</sub>
 <p>Offline music firmware for the Cardputer-ADV, written in C with ESP-IDF. The constraint I kept running into was that the MP3 decoder and animated cover both needed the same microSD card.</p>
 <p>The player queues audio ahead and lets a picture wait if the queue runs low. A separate copy of the samples drives Buddy’s footwork and the LED.</p>
-<a href="https://github.com/nullspinach/Side-A/releases/tag/v1.6.0">Release</a> · <a href="https://github.com/nullspinach/Side-A/tree/main/firmware/main">Source</a> · <a href="https://github.com/nullspinach/Side-A/blob/main/docs/development.md">Bench tests</a>
+<a href="https://github.com/nullspinach/Side-A/releases/tag/v1.6.0">v1.6.0 Release</a> · <a href="https://github.com/nullspinach/Side-A/tree/main/firmware/main">Source</a> · <a href="https://github.com/nullspinach/Side-A/blob/main/docs/development.md">Bench tests</a>
 </td>
 </tr>
 <tr>
@@ -55,6 +57,7 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <a href="https://nullkey-nullspinach.vercel.app/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_boot_keyturn.gif" width="49%" alt="NullKey Key-Turn boot animation starring Buddy on the Cardputer-ADV display"></a>
 <a href="https://nullkey-nullspinach.vercel.app/"><img src="https://raw.githubusercontent.com/nullspinach/NullKey/main/previews/nullkey_ble_portal_preview.png" width="49%" alt="NullKey Web Bluetooth companion portal in washi paper styling with ensō brush stroke and hanko seal"></a>
 <h3><a href="https://github.com/nullspinach/NullKey">NullKey · 零鍵 ↗</a></h3>
+<sub>ESP32-S3 · BLE LE SC · AES-256-GCM · AGPL-3.0 · ZERO LOGS</sub>
 <p>Offline-first hardware password manager and TOTP 2FA authenticator for the Cardputer-ADV. iPhone USB-C refuses to power the board without tripping an accessory-power limit, so the whole workflow moved to Bluetooth Low Energy: zero-app HID typing everywhere plus an opt-in GATT sync service.</p>
 <p>Vaults stay encrypted at rest (<code>NSK2</code> · PBKDF2-SHA256 + AES-256-GCM) with zero serial logs. Sync requires both an LE SC + MITM passkey bond and a rotating 6-digit Portal PIN, managed from an offline-cached static page.</p>
 <a href="https://nullkey-nullspinach.vercel.app/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Docs &amp; Source (AGPL-3.0)</a> · <a href="https://github.com/nullspinach/NullKey/releases/tag/v1.0.0">v1.0.0 Release</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/SECURITY.md">Security</a>
@@ -63,8 +66,9 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <tr>
 <td colspan="2" valign="top">
 <a href="https://github.com/nullspinach/SpinchyBoot"><img src="https://raw.githubusercontent.com/nullspinach/SpinchyBoot/main/previews/spinchyboot_boot.gif" width="49%" alt="SpinchyBoot sliding shoji doors and torii boot animation starring Buddy on the Cardputer-ADV display"></a>
-<a href="https://github.com/nullspinach/SpinchyBoot"><img src="https://raw.githubusercontent.com/nullspinach/SpinchyBoot/main/previews/spinchyboot_v14_screens.png" width="49%" alt="SpinchyBoot v1.4 seven-screen Shu-Urushi interface showcase"></a>
+<a href="https://github.com/nullspinach/SpinchyBoot"><img src="https://raw.githubusercontent.com/nullspinach/SpinchyBoot/main/previews/spinchyboot_profile_grid.png" width="49%" alt="SpinchyBoot v1.4 2x2 showcase: ROM Shrine, SHA-256 flashing ring, Shrine Menu with LCD order toggle, and 100-palette gallery"></a>
 <h3><a href="https://github.com/nullspinach/SpinchyBoot">SpinchyBoot · 零起 ↗</a></h3>
+<sub>ESP32-S3 · PURE C99 · AGPL-3.0 · 100 PALETTES · ZERO LOGS</sub>
 <p>Multi-ROM microSD bootloader for the Cardputer-ADV, written in pure C99 with ESP-IDF. Flashing over USB between firmwares kept mixing Wi-Fi credentials and Bluetooth bonds, so SpinchyBoot isolates each ROM’s <code>24 KB</code> <code>NVS</code> and <code>896 KB</code> <code>rom_fs</code> on SD and verifies SHA-256 before touching settings.</p>
 <p>Drop any <code>.bin</code> into <code>/sd/firmwares/</code> (64 upfront plus unlimited live search via <code>S</code>). A three-tier recovery net — <code>G0</code> cyan pulse, <code>RTC</code> magic and <code>CPU0/CPU1</code> watchdog/brownout fault counting — keeps the board recoverable, wrapped in 100 LCD-calibrated palettes with zero runtime logs.</p>
 <a href="https://github.com/nullspinach/SpinchyBoot/releases/tag/v1.4">v1.4 Release</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/docs/Home.md">Docs &amp; Wiki (8 guides)</a> · <a href="https://github.com/nullspinach/SpinchyBoot">Source (AGPL-3.0)</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/docs/Palettes-and-Display.md">100 Palettes</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/SECURITY.md">Security</a>
