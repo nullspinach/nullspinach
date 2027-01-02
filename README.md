@@ -5,7 +5,8 @@
   <a href="mailto:sohan.muhammed.cy@gmail.com"><b>Email</b></a> &nbsp; / &nbsp;
   <a href="https://nullspinach.github.io/nullspinach/"><b>Play Ghost Route</b></a> &nbsp; / &nbsp;
   <a href="https://github.com/nullspinach/Side-A"><b>Side A firmware</b></a> &nbsp; / &nbsp;
-  <a href="https://nullkey-nullspinach.vercel.app/"><b>NullKey portal</b></a>
+  <a href="https://nullkey-nullspinach.vercel.app/"><b>NullKey portal</b></a> &nbsp; / &nbsp;
+  <a href="https://github.com/nullspinach/SpinchyBoot"><b>SpinchyBoot</b></a>
 </p>
 
 <!--
@@ -28,7 +29,7 @@ I’m **nullspinach**, an offensive security researcher and penetration tester. 
 
 I got started with Linux, networking and CTFs. My favorite part of a test is reducing a long Burp history to two requests that differ by one field. If that field decides who gets access, I want to know exactly where the server made the decision.
 
-The little guy perched on my name is **Buddy**. He started out on a tiny screen. Now he has a job in all three of my public projects.
+The little guy perched on my name is **Buddy**. He started out on a tiny screen. Now he has a job in all four of my public projects.
 
 ## `02 / built here`
 
@@ -57,6 +58,16 @@ The little guy perched on my name is **Buddy**. He started out on a tiny screen.
 <p>Offline-first hardware password manager and TOTP 2FA authenticator for the Cardputer-ADV. iPhone USB-C refuses to power the board without tripping an accessory-power limit, so the whole workflow moved to Bluetooth Low Energy: zero-app HID typing everywhere plus an opt-in GATT sync service.</p>
 <p>Vaults stay encrypted at rest (<code>NSK2</code> · PBKDF2-SHA256 + AES-256-GCM) with zero serial logs. Sync requires both an LE SC + MITM passkey bond and a rotating 6-digit Portal PIN, managed from an offline-cached static page.</p>
 <a href="https://nullkey-nullspinach.vercel.app/">BLE Portal</a> · <a href="https://github.com/nullspinach/NullKey">Docs &amp; Source (AGPL-3.0)</a> · <a href="https://github.com/nullspinach/NullKey/releases/tag/v1.0.0">v1.0.0 Release</a> · <a href="https://github.com/nullspinach/NullKey/blob/main/SECURITY.md">Security</a>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<a href="https://github.com/nullspinach/SpinchyBoot"><img src="https://raw.githubusercontent.com/nullspinach/SpinchyBoot/main/previews/spinchyboot_boot.gif" width="49%" alt="SpinchyBoot sliding shoji doors and torii boot animation starring Buddy on the Cardputer-ADV display"></a>
+<a href="https://github.com/nullspinach/SpinchyBoot"><img src="https://raw.githubusercontent.com/nullspinach/SpinchyBoot/main/previews/spinchyboot_v14_screens.png" width="49%" alt="SpinchyBoot v1.4 seven-screen Shu-Urushi interface showcase"></a>
+<h3><a href="https://github.com/nullspinach/SpinchyBoot">SpinchyBoot · 零起 ↗</a></h3>
+<p>Multi-ROM microSD bootloader for the Cardputer-ADV, written in pure C99 with ESP-IDF. Flashing over USB between firmwares kept mixing Wi-Fi credentials and Bluetooth bonds, so SpinchyBoot isolates each ROM’s <code>24 KB</code> <code>NVS</code> and <code>896 KB</code> <code>rom_fs</code> on SD and verifies SHA-256 before touching settings.</p>
+<p>Drop any <code>.bin</code> into <code>/sd/firmwares/</code> (64 upfront plus unlimited live search via <code>S</code>). A three-tier recovery net — <code>G0</code> cyan pulse, <code>RTC</code> magic and <code>CPU0/CPU1</code> watchdog/brownout fault counting — keeps the board recoverable, wrapped in 100 LCD-calibrated palettes with zero runtime logs.</p>
+<a href="https://github.com/nullspinach/SpinchyBoot/releases/tag/v1.4">v1.4 Release</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/docs/Home.md">Docs &amp; Wiki (8 guides)</a> · <a href="https://github.com/nullspinach/SpinchyBoot">Source (AGPL-3.0)</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/docs/Palettes-and-Display.md">100 Palettes</a> · <a href="https://github.com/nullspinach/SpinchyBoot/blob/main/SECURITY.md">Security</a>
 </td>
 </tr>
 </table>
